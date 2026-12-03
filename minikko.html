@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>minikkoLab | Psycho &amp; Neurolinguistics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* Pantone 莫兰迪米色系色卡变量 */
+      --bg-base: #f5f2eb;
+      --dot-color: #dfcfb9;
+      --card-bg: #fffdf9;
+      --text-main: #4a433d;
+      --text-muted: #7d7369;
+
+      /* Buttercream 11-0110 */
+      --butter-light: #f9f3e6;
+      --butter-mid: #efe2c8;
+
+      /* Frappe 14-1212 */
+      --frappe-main: #b89b80;
+      --frappe-dark: #8c7158;
+      --frappe-light: #f6efe8;
+      --frappe-border: #decbb8;
+
+      /* Cameo Rose 14-1310 */
+      --rose-main: #c99990;
+      --rose-dark: #9e6f66;
+      --rose-light: #f8efed;
+      --rose-border: #e6cbc6;
+
+      /* Spray Green 15-0309 */
+      --sage-main: #948e79;
+      --sage-dark: #6b6654;
+      --sage-light: #f2f1ec;
+      --sage-border: #d4d0c3;
+    }
+
+    html { scroll-behavior: smooth; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Nunito", "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg-base);
+      background-image: radial-gradient(var(--dot-color) 1.8px, transparent 1.8px);
+      background-size: 24px 24px;
+      color: var(--text-main);
+      line-height: 1.65;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    .container { max-width: 1020px; margin: 0 auto; }
+
+    /* 顶部日系奶油米色 Banner 卡片 */
+    header {
+      background: linear-gradient(135deg, #fffdf9 0%, var(--butter-light) 100%);
+      border: 2px solid var(--frappe-border);
+      border-radius: 28px;
+      padding: 1.85rem 2.2rem;
+      margin-bottom: 2.5rem;
+      box-shadow: 0 10px 25px rgba(140, 113, 88, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content: "✦";
+      position: absolute;
+      top: 14px;
+      right: 22px;
+      font-size: 1.2rem;
+      color: var(--frappe-main);
+      opacity: 0.65;
+    }
+
+    .brand-wrap { display: flex; flex-direction: column; gap: 0.35rem; }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--frappe-light);
+      border: 1.5px solid var(--frappe-border);
+      color: var(--frappe-dark);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.22rem 0.85rem;
+      border-radius: 999px;
+      width: fit-content;
+      letter-spacing: 0.01em;
+    }
+
+    .brand {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .brand span {
+      color: var(--rose-dark);
+      background: linear-gradient(transparent 62%, var(--rose-border) 62%);
+      padding: 0 4px;
+    }
+    header p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.52rem 1.05rem;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--rose-dark);
+      background: var(--card-bg);
+      border: 2px solid var(--rose-border);
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 3px 0 var(--rose-border);
+      transition: all 0.15s ease;
+    }
+    .nav-pill:hover {
+      transform: translateY(-2px);
+      background: var(--rose-light);
+      box-shadow: 0 5px 0 var(--rose-main);
+    }
+    .nav-pill:active {
+      transform: translateY(1px);
+      box-shadow: 0 1px 0 var(--rose-border);
+    }
+
+    .nav-pill.survey-pill {
+      color: var(--sage-dark);
+      border-color: var(--sage-border);
+      box-shadow: 0 3px 0 var(--sage-border);
+    }
+    .nav-pill.survey-pill:hover {
+      background: var(--sage-light);
+      box-shadow: 0 5px 0 var(--sage-main);
+    }
+
+    .nav-pill.training-pill {
+      color: var(--frappe-dark);
+      border-color: var(--frappe-border);
+      box-shadow: 0 3px 0 var(--frappe-border);
+    }
+    .nav-pill.training-pill:hover {
+      background: var(--frappe-light);
+      box-shadow: 0 5px 0 var(--frappe-main);
+    }
+
+    section { scroll-margin-top: 1.5rem; }
+
+    /* 分区标题栏 */
+    .section-header {
+      margin-bottom: 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      background: var(--card-bg);
+      border: 2px solid var(--rose-border);
+      padding: 0.75rem 1.25rem;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(158, 111, 102, 0.06);
+    }
+    .section-header.sage-header {
+      border-color: var(--sage-border);
+      box-shadow: 0 4px 12px rgba(107, 102, 84, 0.06);
+    }
+    .section-header.frappe-header {
+      border-color: var(--frappe-border);
+      box-shadow: 0 4px 12px rgba(140, 113, 88, 0.06);
+    }
+
+    .section-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .section-subtitle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--rose-dark);
+      background: var(--rose-light);
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+    }
+    .section-header.sage-header .section-subtitle {
+      color: var(--sage-dark);
+      background: var(--sage-light);
+    }
+    .section-header.frappe-header .section-subtitle {
+      color: var(--frappe-dark);
+      background: var(--frappe-light);
+    }
+
+    .section-divider { margin-top: 3rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(440px, 1fr));
+      gap: 1.5rem;
+    }
+    @media (max-width: 520px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    /* 卡片样式 */
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--rose-border);
+      border-radius: 24px;
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 8px 20px rgba(158, 111, 102, 0.06);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 28px rgba(158, 111, 102, 0.12);
+    }
+
+    .card.survey-card {
+      border-color: var(--sage-border);
+      box-shadow: 0 8px 20px rgba(107, 102, 84, 0.06);
+    }
+    .card.survey-card:hover {
+      box-shadow: 0 14px 28px rgba(107, 102, 84, 0.12);
+    }
+
+    .card.training-card {
+      border-color: var(--frappe-border);
+      box-shadow: 0 8px 20px rgba(140, 113, 88, 0.06);
+    }
+    .card.training-card:hover {
+      box-shadow: 0 14px 28px rgba(140, 113, 88, 0.12);
+    }
+
+    .card-top { margin-bottom: 1.4rem; }
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 0.28rem 0.8rem;
+      border-radius: 999px;
+    }
+    .status-recruiting { background: var(--rose-light); color: var(--rose-dark); }
+    .status-soon { background: var(--butter-light); color: var(--frappe-dark); }
+    .status-upcoming { background: #efece6; color: #7d7369; }
+    .status-survey { background: var(--sage-light); color: var(--sage-dark); }
+    .status-training { background: var(--frappe-light); color: var(--frappe-dark); }
+
+    .platform-tag {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      background: var(--butter-light);
+      border: 1.5px solid var(--butter-mid);
+      padding: 0.18rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .card h2 {
+      font-size: 1.16rem;
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+    .summary {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+
+    /* 信息便签框 */
+    .info-box {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      background: var(--rose-light);
+      border: 1.5px dashed var(--rose-main);
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      margin-top: 0.65rem;
+    }
+    .info-box.survey-box {
+      background: var(--sage-light);
+      border-color: var(--sage-main);
+    }
+    .info-box.training-box {
+      background: var(--frappe-light);
+      border-color: var(--frappe-main);
+    }
+    .info-box strong { color: var(--rose-dark); }
+    .info-box.survey-box strong { color: var(--sage-dark); }
+    .info-box.training-box strong { color: var(--frappe-dark); }
+
+    .info-list {
+      margin: 0.3rem 0 0 1.15rem;
+      padding: 0;
+    }
+    .info-list li { margin-bottom: 0.2rem; }
+    .info-list li:last-child { margin-bottom: 0; }
+
+    .card-bottom { display: flex; flex-direction: column; gap: 0.85rem; }
+
+    /* 奶油进度条 */
+    .progress-wrapper {
+      background: var(--butter-light);
+      padding: 0.65rem 0.85rem;
+      border-radius: 14px;
+      border: 1px solid var(--butter-mid);
+    }
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+    .progress-header span:last-child { color: var(--rose-dark); }
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: var(--butter-mid);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 2px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--rose-main), var(--rose-dark));
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .duration-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--sage-light);
+      border: 1.5px solid var(--sage-border);
+      padding: 0.55rem 0.85rem;
+      border-radius: 14px;
+    }
+    .duration-row strong { color: var(--sage-dark); }
+
+    /* 果冻立体按钮 */
+    .btn-group {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.65rem;
+    }
+    .btn-group.two-cols {
+      grid-template-columns: 1fr 1fr;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      padding: 0.68rem 0.95rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .btn-recruit {
+      background: linear-gradient(180deg, #d6aba3 0%, var(--rose-main) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--rose-dark);
+    }
+    .btn-recruit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--rose-dark);
+    }
+    .btn-recruit:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--rose-dark);
+    }
+
+    .btn-survey {
+      background: linear-gradient(180deg, #a6a08b 0%, var(--sage-main) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--sage-dark);
+    }
+    .btn-survey:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--sage-dark);
+    }
+    .btn-survey:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--sage-dark);
+    }
+
+    .btn-training {
+      background: linear-gradient(180deg, #c7ad94 0%, var(--frappe-main) 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 var(--frappe-dark);
+    }
+    .btn-training:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--frappe-dark);
+    }
+    .btn-training:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 0 var(--frappe-dark);
+    }
+    
+    .btn-disabled {
+      background: #efece6;
+      color: #9e9489;
+      border: 1.5px solid #dfd9ce;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    footer {
+      margin-top: 3.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    footer span.heart { color: var(--rose-main); }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand-wrap">
+        <div class="brand-badge">🧸 Psycho &amp; neurolinguistics lab</div>
+        <div class="brand">minikko<span>Lab</span> 🐾</div>
+        <p>Ongoing Experiments, Surveys &amp; EEG Lab Training Portal</p>
+      </div>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a class="nav-pill" href="#experiments">🧠 Experiments</a>
+        <a class="nav-pill survey-pill" href="#surveys">💌 Surveys</a>
+        <a class="nav-pill training-pill" href="#training">🎧 EEG Training</a>
+      </nav>
+    </header>
+
+    <!-- 板块一：实验室与在线实验 -->
+    <section id="experiments">
+      <div class="section-header">
+        <h2 class="section-title">🌷 Active Experiments</h2>
+        <span class="section-subtitle">Behavioral &amp; EEG Lab Studies</span>
+      </div>
+      <main class="grid" id="project-grid"></main>
+    </section>
+
+    <!-- 板块二：匿名在线问卷 -->
+    <section id="surveys" class="section-divider">
+      <div class="section-header sage-header">
+        <h2 class="section-title">🌿 Anonymous Online Surveys</h2>
+        <span class="section-subtitle">Online · No Lab Visit Required</span>
+      </div>
+      <div class="grid" id="survey-grid"></div>
+    </section>
+
+    <!-- 板块三：EEG 实验室培训 -->
+    <section id="training" class="section-divider">
+      <div class="section-header frappe-header">
+        <h2 class="section-title">☕ EEG Lab Training &amp; Onboarding</h2>
+        <span class="section-subtitle">Online · No Lab Visit Required</span>
+      </div>
+      <div class="grid" id="training-grid"></div>
+    </section>
+
+    <footer>
+      <span class="heart">♥</span> &copy; <span id="year"></span> minikkoLab &middot; Last updated: <span id="last-updated"></span> <span class="heart">♥</span>
+    </footer>
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 实验项目配置区
+    // ==========================================
+    const projects = [
+      {
+        title: "1. Gratton Sequential Adaptation in Cantonese Classifier Production",
+        status: "✨ Recruiting / Data Collection",
+        statusClass: "status-recruiting",
+        platform: "Lab / Behavioral & EEG",
+        summary: "Using the Picture–Word Interference (PWI) paradigm, participants perform a spoken picture-naming task while EEG is recorded.",
+        conferences: [
+          "IWoLP 2027 (6–8 Jan 2027, Hong Kong)"
+        ],
+        requirements: null,
+        progressText: "已招募 9 / 30 人",
+        progressPercent: 30,
+        buttons: [
+          { type: "recruit", label: "报名参与实验 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
+        ]
+      },
+      {
+        title: "2. Compound Word Lemma Representation in Spoken Production",
+        status: "✨ EEG Data Collection in Progress",
+        statusClass: "status-recruiting",
+        platform: "Lab / Behavioral & EEG",
+        summary: "Examining single- versus multiple-lemma representations and morphological decomposition during native Cantonese compound picture naming. Behavioral phase (N = 31) is completed; EEG data collection is currently underway.",
+        conferences: [
+          "IWoLP 2027 (6–8 Jan 2027, Hong Kong)",
+          "9th International Forum on Linguistics and Chinese Education (IFOLCE-9, 26–28 Jun 2026, Hong Kong)"
+        ],
+        requirements: null,
+        progressText: "Behavioral Done (N=31) · EEG 已招募 0 / 30 人",
+        progressPercent: 0,
+        buttons: [
+          { type: "disabled", label: "Behavioral 已结束 (N=31)" },
+          { type: "recruit", label: "EEG 实验报名 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
+        ]
+      },
+      {
+        title: "3. Trilingual Switching in Sentence Production (Online)",
+        status: "🫧 Recruitment Starting Soon",
+        statusClass: "status-soon",
+        platform: "Online · No Lab Visit Required",
+        summary: "Online spoken sentence production experiment examining language switching across Cantonese, Mandarin, and English in cued action-description tasks.",
+        conferences: [],
+        requirements: "母语为粤语（Cantonese），同时掌握普通话（Mandarin）和英语（English）；需使用配备麦克风的电脑并在安静环境下完成测试。",
+        progressText: "Recruitment Starting Soon (Link Pending)",
+        progressPercent: 0,
+        buttons: [
+          { type: "disabled", label: "招募即将开始（链接准备中）" }
+        ]
+      },
+      {
+        title: "4. Trilingual Sentence Production Switching (EEG)",
+        status: "💤 Not Yet Recruiting",
+        statusClass: "status-upcoming",
+        platform: "Lab / EEG",
+        summary: "Participants perform a trilingual spoken picture-naming task while EEG is recorded.",
+        conferences: [],
+        requirements: null,
+        progressText: "Setup & Paradigm Prep",
+        progressPercent: 15,
+        buttons: [
+          { type: "disabled", label: "尚未开始招募被试" }
+        ]
+      }
+    ];
+
+    // ==========================================
+    // 2. 匿名在线问卷配置区
+    // ==========================================
+    const surveys = [
+      {
+        title: "Cantonese Classifier Norming Questionnaire (粤语量词搭配调查问卷)",
+        status: "🌿 Anonymous · Open",
+        statusClass: "status-survey",
+        platform: "Online · No Lab Visit Required",
+        summary: "An anonymous online norming survey collecting native speakers' natural classifier preferences for everyday Cantonese nouns and compound words.",
+        requirements: "母语为粤语（Native Cantonese speakers），全程匿名填写，支持手机或电脑端作答。",
+        duration: "约 5–10 分钟 (5–10 mins)",
+        buttonLabel: "填写匿名问卷 (Take Survey)",
+        url: "https://cityu.qualtrics.com/jfe/form/SV_bBNSJFggVV9qlyS"
+      }
+    ];
+
+    // ==========================================
+    // 3. EEG Lab Training 配置区
+    // ==========================================
+    const trainings = [
+      {
+        title: "EEG Lab Equipment Setup Game (脑电实验室操作预习训练)",
+        status: "🎮 Interactive Practice",
+        statusClass: "status-training",
+        platform: "Online · No Lab Visit Required",
+        summary: "An interactive online simulation for lab members to get familiar with the lab layout, room setup, and standard workflow before taking the in-person practical test.",
+        details: "熟悉实验室陈设与基本操作流程，帮助完成实操考核（Practical Test）的课前准备。",
+        buttonLabel: "开始在线预习 (Start Practice)",
+        url: "https://congypeng.github.io/eeg-setup-game/"
+      }
+    ];
+
+    // 渲染实验卡片
+    const grid = document.getElementById("project-grid");
+    projects.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      let conferenceHtml = "";
+      if (p.conferences && p.conferences.length === 1) {
+        conferenceHtml = `<div class="info-box"><strong>🎤 Conference:</strong> ${p.conferences[0]}</div>`;
+      } else if (p.conferences && p.conferences.length > 1) {
+        const items = p.conferences.map(c => `<li>${c}</li>`).join("");
+        conferenceHtml = `<div class="info-box"><strong>🎤 Conferences:</strong><ul class="info-list">${items}</ul></div>`;
+      }
+
+      const requirementsHtml = p.requirements
+        ? `<div class="info-box"><strong>📋 招募要求 (Requirements):</strong> ${p.requirements}</div>`
+        : "";
+
+      const groupClass = p.buttons.length === 2 ? "btn-group two-cols" : "btn-group";
+      const buttonsHtml = p.buttons.map(btn => {
+        if (btn.type === "recruit") {
+          return `<a class="btn btn-recruit" href="${btn.url}" target="_blank" rel="noopener noreferrer">🎀 ${btn.label}</a>`;
+        } else {
+          return `<span class="btn btn-disabled">${btn.label}</span>`;
+        }
+      }).join("");
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="meta-row">
+            <span class="badge ${p.statusClass}">${p.status}</span>
+            <span class="platform-tag">${p.platform}</span>
+          </div>
+          <h2>${p.title}</h2>
+          <p class="summary">${p.summary}</p>
+          ${conferenceHtml}
+          ${requirementsHtml}
+        </div>
+
+        <div class="card-bottom">
+          <div class="progress-wrapper">
+            <div class="progress-header">
+              <span>Recruitment Progress</span>
+              <span>${p.progressText}</span>
+            </div>
+            <div class="progress-bar">
+              <div class="progress-fill" style="width: ${p.progressPercent}%"></div>
+            </div>
+          </div>
+
+          <div class="${groupClass}">
+            ${buttonsHtml}
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // 渲染匿名问卷卡片
+    const surveyGrid = document.getElementById("survey-grid");
+    surveys.forEach(s => {
+      const card = document.createElement("article");
+      card.className = "card survey-card";
+
+      const requirementsHtml = s.requirements
+        ? `<div class="info-box survey-box"><strong>📋 参与要求 (Eligibility):</strong> ${s.requirements}</div>`
+        : "";
+
+      const durationHtml = s.duration
+        ? `<div class="duration-row"><span>⏱ 预计填写时长 (Duration)</span><strong>${s.duration}</strong></div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="meta-row">
+            <span class="badge ${s.statusClass}">${s.status}</span>
+            <span class="platform-tag">${s.platform}</span>
+          </div>
+          <h2>${s.title}</h2>
+          <p class="summary">${s.summary}</p>
+          ${requirementsHtml}
+        </div>
+
+        <div class="card-bottom">
+          ${durationHtml}
+          <div class="btn-group">
+            <a class="btn btn-survey" href="${s.url}" target="_blank" rel="noopener noreferrer">✏️ ${s.buttonLabel}</a>
+          </div>
+        </div>
+      `;
+      surveyGrid.appendChild(card);
+    });
+
+    // 渲染 EEG Lab Training 卡片
+    const trainingGrid = document.getElementById("training-grid");
+    trainings.forEach(t => {
+      const card = document.createElement("article");
+      card.className = "card training-card";
+
+      const detailsHtml = t.details
+        ? `<div class="info-box training-box"><strong>🧩 训练内容 (Modules):</strong> ${t.details}</div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="card-top">
+          <div class="meta-row">
+            <span class="badge ${t.statusClass}">${t.status}</span>
+            <span class="platform-tag">${t.platform}</span>
+          </div>
+          <h2>${t.title}</h2>
+          <p class="summary">${t.summary}</p>
+          ${detailsHtml}
+        </div>
+
+        <div class="card-bottom">
+          <div class="btn-group">
+            <a class="btn btn-training" href="${t.url}" target="_blank" rel="noopener noreferrer">🧸 ${t.buttonLabel}</a>
+          </div>
+        </div>
+      `;
+      trainingGrid.appendChild(card);
+    });
+
+    const now = new Date();
+    document.getElementById("year").textContent = now.getFullYear();
+    document.getElementById("last-updated").textContent = now.toISOString().split("T")[0];
+  </script>
+</body>
+</html>
