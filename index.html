@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-HK">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
@@ -43,7 +43,7 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      font-family: "Nunito", "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-family: "Nunito", "M PLUS Rounded 1c", -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang HK", "Microsoft JhengHei", sans-serif;
       background-color: var(--bg-base);
       background-image: radial-gradient(var(--dot-color) 1.8px, transparent 1.8px);
       background-size: 24px 24px;
@@ -417,12 +417,21 @@
     .progress-header {
       display: flex;
       justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.25rem;
       font-size: 0.79rem;
       font-weight: 700;
       color: var(--text-muted);
       margin-bottom: 0.38rem;
     }
     .progress-header span:last-child { color: var(--rose-dark); }
+    .progress-note {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--frappe-dark);
+      margin-top: 0.38rem;
+    }
     .progress-bar {
       width: 100%;
       height: 10px;
@@ -539,21 +548,21 @@
     <header>
       <div class="header-top-bar">
         <div class="brand-badge">🧸 Psycho &amp; neurolinguistics lab</div>
-        <div class="view-switcher" role="group" aria-label="切换网页版或手机版">
-          <button type="button" class="view-btn active" id="btn-desktop" onclick="setViewMode('desktop')">💻 网页版</button>
-          <button type="button" class="view-btn" id="btn-mobile" onclick="setViewMode('mobile')">📱 手机版</button>
+        <div class="view-switcher" role="group" aria-label="切換網頁版或手機版">
+          <button type="button" class="view-btn active" id="btn-desktop" onclick="setViewMode('desktop')">💻 網頁版</button>
+          <button type="button" class="view-btn" id="btn-mobile" onclick="setViewMode('mobile')">📱 手機版</button>
         </div>
       </div>
 
       <div class="brand-wrap">
         <div class="brand">minikko<span>Lab</span> 🐾</div>
-        <p>Ongoing Experiments, Surveys &amp; EEG Lab Training Portal</p>
+        <p>Ongoing Experiments, Surveys &amp; Lab Resources Portal</p>
       </div>
 
       <nav class="nav-links" aria-label="Section navigation">
         <a class="nav-pill" href="#experiments">🧠 Experiments</a>
         <a class="nav-pill survey-pill" href="#surveys">💌 Surveys</a>
-        <a class="nav-pill training-pill" href="#training">🎧 EEG Training</a>
+        <a class="nav-pill training-pill" href="#training">🎧 Lab Guides &amp; Training</a>
       </nav>
     </header>
 
@@ -575,11 +584,11 @@
       <div class="grid" id="survey-grid"></div>
     </section>
 
-    <!-- 板块三：EEG 实验室培训 -->
+    <!-- 板块三：实验室培训与操作规范 -->
     <section id="training" class="section-divider">
       <div class="section-header frappe-header">
-        <h2 class="section-title">☕ EEG Lab Training &amp; Onboarding</h2>
-        <span class="section-subtitle">Online · No Lab Visit Required</span>
+        <h2 class="section-title">☕ Lab Training, SOP &amp; Analysis Guides</h2>
+        <span class="section-subtitle">Online · Lab Members &amp; RAs</span>
       </div>
       <div class="grid" id="training-grid"></div>
     </section>
@@ -607,7 +616,6 @@
       }
     }
 
-    // 首次加载时根据屏幕宽度自动匹配默认高亮状态
     if (window.innerWidth <= 600) {
       setViewMode("mobile");
     }
@@ -625,11 +633,17 @@
         conferences: [
           "IWoLP 2027 (6–8 Jan 2027, Hong Kong)"
         ],
-        requirements: null,
-        progressText: "已招募 9 / 30 人",
-        progressPercent: 30,
+        requirementsList: [
+          "母語為粵語（香港粵語），18–35 歲",
+          "慣用右手，視力或矯正視力正常，聽力正常",
+          "無神經系統、精神疾病史或語言障礙",
+          "腦電（EEG）實驗需佩戴電極帽，實驗結束後需清洗頭髮（實驗室提供洗護用品）"
+        ],
+        progressText: "已招募 10 / 60 人",
+        progressNote: "📌 總目標 60 人（其中 30 名額來自 LT SONA System）",
+        progressPercent: 17,
         buttons: [
-          { type: "recruit", label: "报名参与实验 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
+          { type: "recruit", label: "報名參與實驗 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
         ]
       },
       {
@@ -642,12 +656,18 @@
           "IWoLP 2027 (6–8 Jan 2027, Hong Kong)",
           "9th International Forum on Linguistics and Chinese Education (IFOLCE-9, 26–28 Jun 2026, Hong Kong)"
         ],
-        requirements: null,
+        requirementsList: [
+          "母語為粵語（香港粵語），18–35 歲",
+          "慣用右手，視力或矯正視力正常，聽力正常",
+          "無神經系統、精神疾病史或語言障礙",
+          "腦電（EEG）實驗需佩戴電極帽，實驗結束後需清洗頭髮（實驗室提供洗護用品）"
+        ],
         progressText: "Behavioral Done (N=31) · EEG 已招募 0 / 30 人",
+        progressNote: null,
         progressPercent: 0,
         buttons: [
-          { type: "disabled", label: "Behavioral 已结束 (N=31)" },
-          { type: "recruit", label: "EEG 实验报名 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
+          { type: "disabled", label: "Behavioral 已結束 (N=31)" },
+          { type: "recruit", label: "EEG 實驗報名 (Sign Up)", url: "https://congypeng.github.io/picture-naming-exp-recruit/" }
         ]
       },
       {
@@ -657,11 +677,12 @@
         platform: "Online · No Lab Visit Required",
         summary: "Online spoken sentence production experiment examining language switching across Cantonese, Mandarin, and English in cued action-description tasks.",
         conferences: [],
-        requirements: "母语为粤语（Cantonese），同时掌握普通话（Mandarin）和英语（English）；需使用配备麦克风的电脑并在安静环境下完成测试。",
+        requirements: "母語為粵語（Cantonese），同時掌握普通話（Mandarin）和英語（English）；需使用配備麥克風的電腦並在安靜環境下完成測試。",
         progressText: "Recruitment Starting Soon (Link Pending)",
+        progressNote: null,
         progressPercent: 0,
         buttons: [
-          { type: "disabled", label: "招募即将开始（链接准备中）" }
+          { type: "disabled", label: "招募即將開始（連結準備中）" }
         ]
       },
       {
@@ -673,9 +694,10 @@
         conferences: [],
         requirements: null,
         progressText: "Setup & Paradigm Prep",
+        progressNote: null,
         progressPercent: 15,
         buttons: [
-          { type: "disabled", label: "尚未开始招募被试" }
+          { type: "disabled", label: "尚未開始招募被試" }
         ]
       }
     ];
@@ -685,31 +707,61 @@
     // ==========================================
     const surveys = [
       {
-        title: "Cantonese Classifier Norming Questionnaire (粤语量词搭配调查问卷)",
+        title: "Cantonese Classifier Norming Questionnaire (粵語量詞搭配調查問卷)",
         status: "🌿 Anonymous · Open",
         statusClass: "status-survey",
         platform: "Online · No Lab Visit Required",
         summary: "An anonymous online norming survey collecting native speakers' natural classifier preferences for everyday Cantonese nouns and compound words.",
-        requirements: "母语为粤语（Native Cantonese speakers），全程匿名填写，支持手机或电脑端作答。",
-        duration: "约 5–10 分钟 (5–10 mins)",
-        buttonLabel: "填写匿名问卷 (Take Survey)",
+        requirements: "母語為粵語（Native Cantonese speakers），全程匿名填寫，支援手機或電腦端作答。",
+        duration: "約 5–10 分鐘 (5–10 mins)",
+        buttonLabel: "填寫匿名問卷 (Take Survey)",
         url: "https://cityu.qualtrics.com/jfe/form/SV_bBNSJFggVV9qlyS"
       }
     ];
 
     // ==========================================
-    // 3. EEG Lab Training 配置区
+    // 3. 实验室培训、数据清理规范与分析指南配置区
     // ==========================================
     const trainings = [
       {
-        title: "EEG Lab Equipment Setup Game (脑电实验室操作预习训练)",
+        title: "1. EEG Lab Equipment Setup Game (腦電實驗室操作預習訓練)",
         status: "🎮 Interactive Practice",
         statusClass: "status-training",
         platform: "Online · No Lab Visit Required",
         summary: "An interactive online simulation for lab members to get familiar with the lab layout, room setup, and standard workflow before taking the in-person practical test.",
-        details: "熟悉实验室陈设与基本操作流程，帮助完成实操考核（Practical Test）的课前准备。",
-        buttonLabel: "开始在线预习 (Start Practice)",
+        details: "熟悉實驗室陳設與基本操作流程，幫助完成實操考核（Practical Test）的課前準備。",
+        buttonLabel: "開始在線預習 (Start Practice)",
         url: "https://congypeng.github.io/eeg-setup-game/eeg-setup-game.html"
+      },
+      {
+        title: "2. Data Cleaning SOP Dashboard (實驗數據清理規範看板)",
+        status: "📊 Data Cleaning SOP",
+        statusClass: "status-training",
+        platform: "Online · Lab SOP",
+        summary: "Standardized protocols and quality-control rules for behavioral and speech-production data cleaning, outlier removal, and trial exclusion criteria.",
+        details: "涵蓋反應時（RT）異常值剔除標準、誤讀/猶豫試次標記規則及數據整理檢核表。",
+        buttonLabel: "開啟數據清理看板 (Open Dashboard)",
+        url: null
+      },
+      {
+        title: "3. Response Time TextGrid Export Guide (Praat 反應時標註與導出指南)",
+        status: "🎙️ Acoustic & RT Guide",
+        statusClass: "status-training",
+        platform: "Online · Workflow Guide",
+        summary: "Step-by-step instructions for inspecting acoustic onsets in Praat, adjusting TextGrid boundaries, and batch-exporting speech onset response times.",
+        details: "包含音頻邊界核對規範、常見爆破音/氣流音起點判斷及 TextGrid 批量導出腳本說明。",
+        buttonLabel: "查看 TextGrid 導出指南 (View Guide)",
+        url: null
+      },
+      {
+        title: "4. Production EEG Preprocessing & QC Guide (言語產生腦電預處理與判斷指南)",
+        status: "🧠 EEG Pipeline & QC",
+        statusClass: "status-training",
+        platform: "Online · Analysis Manual",
+        summary: "Comprehensive pipeline and visual-inspection criteria for overt speech-production EEG preprocessing, artifact rejection, and ICA component selection.",
+        details: "包含濾波與重參考參數、發音肌肉偽跡（Articulation Artifacts）處理及 ICA 眼動/肌電成分判斷標準。",
+        buttonLabel: "查看 EEG 預處理指南 (View Guide)",
+        url: null
       }
     ];
 
@@ -727,8 +779,16 @@
         conferenceHtml = `<div class="info-box"><strong>🎤 Conferences:</strong><ul class="info-list">${items}</ul></div>`;
       }
 
-      const requirementsHtml = p.requirements
-        ? `<div class="info-box"><strong>📋 招募要求 (Requirements):</strong> ${p.requirements}</div>`
+      let requirementsHtml = "";
+      if (p.requirementsList && p.requirementsList.length > 0) {
+        const reqItems = p.requirementsList.map(r => `<li>${r}</li>`).join("");
+        requirementsHtml = `<div class="info-box"><strong>📋 被試招募要求 (Participant Requirements):</strong><ul class="info-list">${reqItems}</ul></div>`;
+      } else if (p.requirements) {
+        requirementsHtml = `<div class="info-box"><strong>📋 被試招募要求 (Requirements):</strong> ${p.requirements}</div>`;
+      }
+
+      const progressNoteHtml = p.progressNote
+        ? `<div class="progress-note">${p.progressNote}</div>`
         : "";
 
       const groupClass = p.buttons.length === 2 ? "btn-group two-cols" : "btn-group";
@@ -761,6 +821,7 @@
             <div class="progress-bar">
               <div class="progress-fill" style="width: ${p.progressPercent}%"></div>
             </div>
+            ${progressNoteHtml}
           </div>
 
           <div class="${groupClass}">
@@ -778,11 +839,11 @@
       card.className = "card survey-card";
 
       const requirementsHtml = s.requirements
-        ? `<div class="info-box survey-box"><strong>📋 参与要求 (Eligibility):</strong> ${s.requirements}</div>`
+        ? `<div class="info-box survey-box"><strong>📋 參與要求 (Eligibility):</strong> ${s.requirements}</div>`
         : "";
 
       const durationHtml = s.duration
-        ? `<div class="duration-row"><span>⏱ 预计填写时长 (Duration)</span><strong>${s.duration}</strong></div>`
+        ? `<div class="duration-row"><span>⏱ 預計填寫時長 (Duration)</span><strong>${s.duration}</strong></div>`
         : "";
 
       card.innerHTML = `
@@ -806,15 +867,19 @@
       surveyGrid.appendChild(card);
     });
 
-    // 渲染 EEG Lab Training 卡片
+    // 渲染实验室培训与指南卡片
     const trainingGrid = document.getElementById("training-grid");
     trainings.forEach(t => {
       const card = document.createElement("article");
       card.className = "card training-card";
 
       const detailsHtml = t.details
-        ? `<div class="info-box training-box"><strong>🧩 训练内容 (Modules):</strong> ${t.details}</div>`
+        ? `<div class="info-box training-box"><strong>🧩 內容重點 (Modules):</strong> ${t.details}</div>`
         : "";
+
+      const actionBtnHtml = t.url
+        ? `<a class="btn btn-training" href="${t.url}" target="_blank" rel="noopener noreferrer">🧸 ${t.buttonLabel}</a>`
+        : `<span class="btn btn-disabled">📄 文檔整理中（即將上線）</span>`;
 
       card.innerHTML = `
         <div class="card-top">
@@ -829,7 +894,7 @@
 
         <div class="card-bottom">
           <div class="btn-group">
-            <a class="btn btn-training" href="${t.url}" target="_blank" rel="noopener noreferrer">🧸 ${t.buttonLabel}</a>
+            ${actionBtnHtml}
           </div>
         </div>
       `;
